@@ -26,10 +26,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GH_PAT_WITH_PR_PERMISSION }}
         run: python .github/scripts/check_updates.py
 
-      - name: Generate branch name
-        id: branch-name
-        run: echo "branch=update-dependencies-$(date +%s)" >> $GITHUB_OUTPUT
-
       - name: Create Pull Request
         if: steps.check.outputs.updated == 'true'
         uses: peter-evans/create-pull-request@v6
@@ -40,6 +36,6 @@ jobs:
           body: |
             Automated dependency updates:
             ${{ steps.check.outputs.updates }}
-          branch: ${{ steps.branch-name.outputs.branch }}
+          branch: caddy-update-dependencies
           base: caddy
           delete-branch: true
